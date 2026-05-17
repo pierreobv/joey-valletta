@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joey Levy × NEXT Valletta 2026 — Curated by Pierre</title>
+<style>
+  /* -- Reset + base -- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: #1a2332;
+    background: #f6f1ea;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  a { color: #0F2A47; text-decoration: none; border-bottom: 1px solid rgba(15,42,71,0.25); }
+  a:hover { border-bottom-color: #0F2A47; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* -- Hero -- */
+  .hero {
+    background: linear-gradient(135deg, #0F2A47 0%, #1c4470 60%, #2a5a90 100%);
+    color: #f6f1ea;
+    padding: 64px 28px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 80% 20%, rgba(212,165,116,0.15), transparent 60%),
+                      radial-gradient(circle at 10% 90%, rgba(212,165,116,0.10), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 1080px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #D4A574;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+  h1 .accent { color: #D4A574; font-style: italic; }
+  .hero p.lede {
+    font-size: 18px;
+    max-width: 640px;
+    color: rgba(246,241,234,0.86);
+    margin-bottom: 24px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(246,241,234,0.65);
+    margin-top: 8px;
+  }
+  .hero-meta strong { color: #D4A574; font-weight: 600; letter-spacing: 0.5px; }
+
+  /* -- Sections -- */
+  section { padding: 56px 0 24px; }
+  section:last-of-type { padding-bottom: 80px; }
+  h2 {
+    font-family: "Georgia", serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: #0F2A47;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  h2 .num {
+    color: #D4A574;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 14px;
+    letter-spacing: 1.5px;
+    font-family: -apple-system, sans-serif;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .section-intro {
+    color: #475569;
+    font-size: 15px;
+    margin-bottom: 32px;
+    max-width: 720px;
+  }
+
+  /* -- Schedule -- */
+  .schedule {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .day {
+    background: #fff;
+    border: 1px solid #e8dfd4;
+    border-radius: 10px;
+    padding: 18px 14px;
+    position: relative;
+    min-height: 220px;
+  }
+  .day.summit { background: #fff8ec; border-color: #d4a574; box-shadow: 0 2px 14px rgba(212,165,116,0.18); }
+  .day.party { background: #fff; border-color: #b8a682; }
+  .day-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #94755a;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .day-date {
+    font-family: "Georgia", serif;
+    font-size: 26px;
+    color: #0F2A47;
+    margin-bottom: 4px;
+  }
+  .day-name { font-size: 12px; color: #6b7280; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .day-events { font-size: 12.5px; line-height: 1.45; color: #334155; }
+  .day-events .ev { margin-bottom: 10px; }
+  .day-events .ev:last-child { margin-bottom: 0; }
+  .ev .ev-time { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #94755a; display: block; margin-bottom: 2px; font-weight: 600; }
+  .ev .ev-title { font-weight: 600; color: #0F2A47; }
+  .ev .ev-detail { color: #475569; font-size: 11.5px; }
+  .schedule-legend {
+    display: flex;
+    gap: 18px;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend-dot.summit { background: #d4a574; }
+  .legend-dot.party { background: #b8a682; }
+  .legend-dot.regular { background: #fff; border: 1px solid #e8dfd4; }
+
+  /* -- Top people cards -- */
+  .person-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .person {
+    background: #fff;
+    border: 1px solid #e8dfd4;
+    border-radius: 12px;
+    padding: 22px 22px 20px;
+    position: relative;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .person:hover {
+    border-color: #D4A574;
+    box-shadow: 0 4px 18px rgba(15,42,71,0.06);
+  }
+  .person.selected {
+    border-color: #16835A;
+    background: #f1f9f4;
+    box-shadow: 0 0 0 3px rgba(22,131,90,0.12);
+  }
+  .person-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #0F2A47;
+    color: #D4A574;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .person.selected .avatar { background: #16835A; color: #fff; }
+  .person-id { flex-grow: 1; }
+  .person-name { font-size: 18px; font-weight: 600; color: #0F2A47; line-height: 1.2; margin-bottom: 4px; }
+  .person-meta { font-size: 13px; color: #475569; line-height: 1.35; }
+  .person-meta .role { color: #94755a; font-weight: 500; }
+  .person-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s ease;
+    background: #fff;
+  }
+  .person.selected .person-check {
+    background: #16835A;
+    border-color: #16835A;
+  }
+  .person.selected .person-check::after {
+    content: "✓";
+    color: #fff;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .person-body {
+    padding-top: 12px;
+    border-top: 1px solid #f0e8da;
+  }
+  .person-bullets {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+  }
+  .person-bullets li {
+    font-size: 13.5px;
+    color: #1a2332;
+    line-height: 1.5;
+    padding: 4px 0 4px 18px;
+    position: relative;
+  }
+  .person-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #D4A574;
+  }
+  .person-bullets li strong { color: #0F2A47; font-weight: 600; }
+  .pierre-take {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #fff8ec;
+    border-left: 3px solid #D4A574;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #5e4a2c;
+    line-height: 1.45;
+    font-style: italic;
+  }
+  .pierre-take::before {
+    content: "Pierre's take · ";
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10.5px;
+    color: #94755a;
+    font-weight: 700;
+  }
+  .person-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tag {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: #f1ebe1;
+    color: #94755a;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .tag.crypto { background: #e6f4ee; color: #0a6b48; }
+  .tag.prediction { background: #efe6f4; color: #5b2c6f; }
+  .tag.investor { background: #fdf5e1; color: #7a5410; }
+  .tag.affiliate { background: #fbe9e7; color: #a3392c; }
+  .tag.summit { background: #fff0d4; color: #94755a; }
+
+  /* -- Supplementary picks (compact) -- */
+  .compact-section { margin-top: 32px; }
+  .compact-group { margin-bottom: 28px; }
+  .compact-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #94755a;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .compact-title::after {
+    content: "";
+    flex-grow: 1;
+    height: 1px;
+    background: #e8dfd4;
+  }
+  .compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .compact-person {
+    background: #fff;
+    border: 1px solid #e8dfd4;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .compact-person:hover {
+    border-color: #D4A574;
+  }
+  .compact-person.selected {
+    background: #f1f9f4;
+    border-color: #16835A;
+  }
+  .compact-person .person-check {
+    width: 18px; height: 18px; border-width: 1.5px;
+  }
+  .compact-person.selected .person-check::after { font-size: 11px; }
+  .compact-info { flex-grow: 1; font-size: 13px; line-height: 1.3; }
+  .compact-info .cp-name { font-weight: 600; color: #0F2A47; }
+  .compact-info .cp-role { color: #6b7280; font-size: 12px; }
+
+  /* -- Events tab -- */
+  .event-card {
+    background: #fff;
+    border: 1px solid #e8dfd4;
+    border-left: 4px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .event-card:hover { border-color: #D4A574; }
+  .event-card.selected {
+    background: #f1f9f4;
+    border-color: #16835A;
+    border-left-color: #16835A;
+  }
+  .event-card.confirmed { border-left-color: #16835A; }
+  .event-card.investigate { border-left-color: #b8a682; }
+  .event-card.party { border-left-color: #c25b3b; }
+  .event-when {
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 90px;
+  }
+  .event-when .ev-day { font-family: "Georgia", serif; font-size: 24px; color: #0F2A47; line-height: 1; }
+  .event-when .ev-mo { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.5px; color: #94755a; font-weight: 600; margin-top: 2px; }
+  .event-when .ev-of { font-size: 11px; color: #94755a; margin-top: 6px; }
+  .event-info { flex-grow: 1; }
+  .event-name { font-size: 17px; font-weight: 600; color: #0F2A47; margin-bottom: 4px; }
+  .event-detail { font-size: 13.5px; color: #475569; line-height: 1.45; }
+  .event-host { font-size: 12px; color: #94755a; margin-top: 6px; font-weight: 500; }
+  .event-status {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .event-status.confirmed { background: #e6f4ee; color: #0a6b48; }
+  .event-status.investigate { background: #f1ebe1; color: #94755a; }
+  .event-status.party { background: #fbe9e7; color: #a3392c; }
+
+  /* -- Footer CTA bar (sticky) -- */
+  .cta-bar {
+    position: sticky;
+    bottom: 16px;
+    z-index: 100;
+    background: #0F2A47;
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 8px 28px rgba(15,42,71,0.25);
+    margin: 32px auto 24px;
+    max-width: 1080px;
+  }
+  .cta-bar .cta-count {
+    font-family: "Georgia", serif;
+    font-size: 32px;
+    color: #D4A574;
+    line-height: 1;
+  }
+  .cta-bar .cta-text { flex-grow: 1; line-height: 1.4; }
+  .cta-bar .cta-text strong { color: #fff; font-size: 14px; font-weight: 600; }
+  .cta-bar .cta-text span { color: rgba(255,255,255,0.65); font-size: 12.5px; display: block; }
+  .cta-btn {
+    background: #D4A574;
+    color: #0F2A47;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .cta-btn:hover { background: #e6b984; }
+  .cta-btn.copied { background: #16835A; color: #fff; }
+
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #16835A;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(22,131,90,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* -- Footnote -- */
+  .footnote {
+    color: #6b7280;
+    font-size: 13px;
+    text-align: center;
+    padding: 24px 0 12px;
+    line-height: 1.6;
+  }
+  .footnote em { color: #94755a; }
+
+  /* -- Final action panel -- */
+  .final-action {
+    background: linear-gradient(135deg, #fff8ec 0%, #f6f1ea 100%);
+    border: 1px solid #d4a574;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .final-action h3 {
+    font-family: "Georgia", serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #0F2A47;
+    margin-bottom: 10px;
+  }
+  .final-action p { color: #475569; font-size: 14.5px; max-width: 600px; margin: 0 auto; }
+
+  /* -- Responsive -- */
+  @media (max-width: 880px) {
+    h1 { font-size: 32px; }
+    .container { padding: 0 18px; }
+    .hero { padding: 48px 18px 60px; }
+    .schedule { grid-template-columns: repeat(2, 1fr); }
+    .person-grid { grid-template-columns: 1fr; }
+    .compact-grid { grid-template-columns: 1fr; }
+    .event-card { grid-template-columns: 1fr; gap: 10px; }
+    .event-when { display: flex; align-items: baseline; gap: 8px; min-width: 0; text-align: left; }
+    .event-when .ev-of { margin-top: 0; }
+    .cta-bar { flex-wrap: wrap; padding: 14px 18px; }
+    .cta-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">NEXT Valletta 2026 · Curated by Pierre Lindh</div>
+    <h1>Joey,<br>here's your <span class="accent">Valletta week.</span></h1>
+    <p class="lede">A six-day picture of who to meet, which evenings to lock in, and which doors I can open. Tick the names + events you want and hit the button at the bottom — I'll handle every introduction and invite from there.</p>
+    <div class="hero-meta">
+      <div><strong>Main summit</strong><br>Wed 27 — Thu 28 May</div>
+      <div><strong>Full programme</strong><br>Mon 25 — Sat 30 May</div>
+      <div><strong>~5,100 delegates</strong><br>filtered to 22 worth your time</div>
+    </div>
+  </div>
+</header>
+
+<!-- WEEK AT A GLANCE -->
+<section id="schedule">
+  <div class="container">
+    <h2><span class="num">01</span>Your week at a glance</h2>
+    <p class="section-intro">Monday and Tuesday are the topical Focus days — Prediction Markets gets its own dedicated half-day (the first in the world) and Crypto its own the next morning. The main summit follows on Wednesday + Thursday. The biggest evenings: YOLO's partner dinner Wed and Adam Rosenberg's dinner Thu. Saturday is a 3,000-person pool party worth flying back for alone.</p>
+
+    <div class="schedule">
+      <div class="day summit">
+        <div class="day-label">Focus Day</div>
+        <div class="day-date">25</div>
+        <div class="day-name">Monday</div>
+        <div class="day-events">
+          <div class="ev">
+            <span class="ev-time">Half-day · headline</span>
+            <span class="ev-title">NEXT Focus: Prediction Markets</span>
+            <span class="ev-detail">Iċ-ċivil, Valletta. The first global event dedicated to prediction markets. Operators, platforms, investors. Joey-must-attend.</span>
+          </div>
+          <div class="ev">
+            <span class="ev-time">Half-day · parallel</span>
+            <span class="ev-title">NEXT Focus: Affiliate</span>
+            <span class="ev-detail">The Phoenicia Malta. SEO, AI optimisation, partnership strategies.</span>
+          </div>
+        </div>
+      </div>
+      <div class="day summit">
+        <div class="day-label">Focus Day</div>
+        <div class="day-date">26</div>
+        <div class="day-name">Tuesday</div>
+        <div class="day-events">
+          <div class="ev">
+            <span class="ev-time">Half-day · headline</span>
+            <span class="ev-title">NEXT Focus: Crypto</span>
+            <span class="ev-detail">The Phoenicia Malta. Crypto in iGaming — payments, tokenized loyalty, regulation. Direct fit for the crypto casino angle.</span>
+          </div>
+          <div class="ev">
+            <span class="ev-time">Full-day · parallel</span>
+            <span class="ev-title">NEXT Focus: Start-Up &amp; Investment</span>
+            <span class="ev-detail">The Phoenicia. Founders, VCs, deal clinics. Adam Rosenberg's home turf.</span>
+          </div>
+          <div class="ev">
+            <span class="ev-time">Evening</span>
+            <span class="ev-title">VIP networking</span>
+            <span class="ev-detail">300-400 curated guests.</span>
+          </div>
+        </div>
+      </div>
+      <div class="day summit">
+        <div class="day-label">Summit Day 1</div>
+        <div class="day-date">27</div>
+        <div class="day-name">Wednesday</div>
+        <div class="day-events">
+          <div class="ev">
+            <span class="ev-time">Daytime</span>
+            <span class="ev-title">NEXT Summit Day 1</span>
+          </div>
+          <div class="ev">
+            <span class="ev-time">Evening · headline</span>
+            <span class="ev-title">YOLO Investments Partner Dinner</span>
+            <span class="ev-detail">~50 of the most powerful operators, suppliers and investors in iGaming. Hosted by Tim Heath. The room of the week. I'll get you in.</span>
+          </div>
+        </div>
+      </div>
+      <div class="day summit">
+        <div class="day-label">Summit Day 2</div>
+        <div class="day-date">28</div>
+        <div class="day-name">Thursday</div>
+        <div class="day-events">
+          <div class="ev">
+            <span class="ev-time">Daytime</span>
+            <span class="ev-title">NEXT Summit Day 2</span>
+          </div>
+          <div class="ev">
+            <span class="ev-time">Evening · headline</span>
+            <span class="ev-title">Adam Rosenberg dinner</span>
+            <span class="ev-detail">Hosted by Adam Rosenberg, Sr Advisor Gaming &amp; Leisure at Blackstone. Always tightly curated. I can get you on the list.</span>
+          </div>
+        </div>
+      </div>
+      <div class="day party">
+        <div class="day-label">Day 5</div>
+        <div class="day-date">29</div>
+        <div class="day-name">Friday</div>
+        <div class="day-events">
+          <div class="ev">
+            <span class="ev-time">Daytime</span>
+            <span class="ev-title">Partners day at Pierre's house</span>
+            <span class="ev-detail">~50 of our partners. Relaxed format.</span>
+          </div>
+          <div class="ev">
+            <span class="ev-time">Evening</span>
+            <span class="ev-title">Dar Bjorn Charity Gala</span>
+            <span class="ev-detail">1,000 guests. €500k target. Massive industry charity night.</span>
+          </div>
+        </div>
+      </div>
+      <div class="day party">
+        <div class="day-label">Day 6</div>
+        <div class="day-date">30</div>
+        <div class="day-name">Saturday</div>
+        <div class="day-events">
+          <div class="ev">
+            <span class="ev-time">Closing party</span>
+            <span class="ev-title">Showers 2026</span>
+            <span class="ev-detail">Our official closing party. Think Vegas pool party for 3,000 people, European twist. <a href="https://www.youtube.com/watch?v=I3SvI2ZnYHU" target="_blank" rel="noopener">2026 aftermovie ↗</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-legend">
+      <span><span class="legend-dot summit"></span> Main summit days</span>
+      <span><span class="legend-dot party"></span> Fringe / closing</span>
+      <span><span class="legend-dot regular"></span> Networking</span>
+      <span>Full agenda planner: <a href="https://next.io/next-valletta-2026-agenda-planner/" target="_blank" rel="noopener">next.io/agenda-planner ↗</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- TOP PEOPLE -->
+<section id="top-people">
+  <div class="container">
+    <h2><span class="num">02</span>The eight people to meet</h2>
+    <p class="section-intro">These are the names hand-picked for your specific brief — crypto casino, prediction markets, and investor coverage. The notes are mine, in plain words. Tick the ones you want and I'll send the introductions.</p>
+
+    <div class="person-grid">
+
+      <div class="person" data-id="tim-heath" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">TH</div>
+          <div class="person-id">
+            <div class="person-name">Tim Heath</div>
+            <div class="person-meta"><span class="role">Founder &amp; GP</span> · Yolo Investments · Estonia</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Crypto casino</span>
+          <span class="tag investor">Investor</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li>Founded <strong>Coingaming Group in 2014</strong> — built Bitcasino.io (one of the first crypto casinos) and Sportsbet.io. Group rebranded to Yolo.</li>
+            <li>Now runs <strong>Yolo Investments</strong> — €100M Fund II launched Dec 2023, $500M+ AUM, 70+ portfolio companies across crypto, fintech, gaming.</li>
+            <li>Currently <strong>divesting Yolo's B2C arm</strong> and consolidating under a single regulated UAE-licensed brand. Actively looking to deepen US relationships.</li>
+            <li>Will host his <strong>annual partner dinner on Wed 27 May</strong> — the room of the week.</li>
+          </ul>
+          <div class="pierre-take">100% meet. Most well-connected person globally on crypto gambling. Knows everyone. Your timing on his US pivot is perfect.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="robin-reed" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">RR</div>
+          <div class="person-id">
+            <div class="person-name">Robin Reed</div>
+            <div class="person-meta"><span class="role">Founder</span> · Aurora Advisory · Spain</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Crypto</span>
+          <span class="tag prediction">Prediction markets</span>
+          <span class="tag investor">Investor</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li>Co-founded <strong>Gaming Innovation Group (GiG)</strong> in 2008 — built it to a Stockholm-listed full-service iGaming platform. Group CEO 2015-2019.</li>
+            <li>Post-GiG, co-founded <strong>HappyHour.io</strong> — investment vehicle for early-stage iGaming start-ups.</li>
+            <li>Now Founder at <strong>Aurora Advisory</strong> with Daniel Bradtke + Ben Clemes (ex-High Roller Tech CEO). All-in on prediction markets as the next category.</li>
+            <li>Listed in <strong>Gaming Intelligence Hot 50</strong> three years running.</li>
+          </ul>
+          <div class="pierre-take">One of the top five leaders in online gambling. Massive trailblazer in crypto and gambling, now all-in on prediction markets. Extremely well connected globally.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="pontus-lindwall" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">PL</div>
+          <div class="person-id">
+            <div class="person-name">Pontus Lindwall</div>
+            <div class="person-meta"><span class="role">President &amp; CEO</span> · Betsson Group · Sweden</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Entering crypto</span>
+          <span class="tag prediction">Sportsbook scale</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li>Runs <strong>Betsson AB</strong> — Nasdaq-Stockholm listed, ~20 markets, 1,000+ staff. One of Europe's largest sportsbook + casino operators.</li>
+            <li>Son of <strong>Bill Lindwall</strong>, who co-founded Betsson's predecessor in 1963. Pontus became CEO of Cherry in 2003, merged it into Betsson, has been CEO across two stints (1998-2011, 2017-present).</li>
+            <li>Public-listed CEO since the 1990s — one of <strong>the founders of the modern online gambling industry</strong>.</li>
+            <li>Betsson <strong>publicly signalled they're entering crypto gambling</strong> — a strategic window Joey's conversation lands directly inside.</li>
+          </ul>
+          <div class="pierre-take">One of the founders of online gambling. Betsson's public crypto pivot makes this perfect timing.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="seth-young" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">SY</div>
+          <div class="person-id">
+            <div class="person-name">Seth Young</div>
+            <div class="person-meta"><span class="role">CEO</span> · High Roller Technologies (NYSE: ROLR) · USA</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Crypto casino</span>
+          <span class="tag prediction">Prediction markets</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li>Just stepped into the CEO role at <strong>High Roller Technologies (NYSE: ROLR)</strong> in September 2025. ~6,000-game online casino, brands High Roller + Fruta.</li>
+            <li>Ex-<strong>PointsBet</strong> (US sportsbook), ex-FSG Digital, ex-Foxwoods Resort Casino. 20+ years US gaming.</li>
+            <li>Pivoting High Roller into <strong>prediction markets via a Crypto.com partnership</strong> — same two-bucket play Joey is considering.</li>
+            <li>Sits on boards at Kinectify, EQL Games, Kindbridge Behavioral Health.</li>
+          </ul>
+          <div class="pierre-take">Direct overlap with both of your angles, and a NYSE-listed peer (ROLR) for the comp set.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="kenny-fong" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">KF</div>
+          <div class="person-id">
+            <div class="person-name">Kenny Fong</div>
+            <div class="person-meta"><span class="role">CCO</span> · Modo Casino (Arb Interactive) · Malta</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Sweepstakes</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li><strong>Helped build Chumba Casino</strong> — VGW's flagship that pioneered the dual-currency sweepstakes model in the US (now multi-billion revenue category).</li>
+            <li>Now CCO at <strong>Modo Casino (modo.us)</strong> — newer US-licensed sweepstakes operator under Arb Interactive.</li>
+            <li>Operationally close to <strong>every working sweepstakes playbook</strong> — promo design, dual-currency mechanics, US compliance nuance.</li>
+            <li>Useful as Joey thinks through whether the US prediction-market launch sits closer to a sweeps or a CFTC-regulated structure.</li>
+          </ul>
+          <div class="pierre-take">One of the leading consultants in the sweepstakes space. Best operational brain in the room for sweeps-adjacent product.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="doug-oliver" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">DO</div>
+          <div class="person-id">
+            <div class="person-name">Doug Oliver</div>
+            <div class="person-meta"><span class="role">Executive</span> · Shuffle.com · Australia</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Crypto casino</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li>Senior commercial executive at <strong>Shuffle.com</strong> — co-founded Feb 2023 by Noah Dummett (26-year-old Melbourne dropout, ex-Alameda Research).</li>
+            <li>Shuffle has gone from <strong>0 to one of the top 3 crypto casinos globally</strong> in under 24 months. Doubled users and revenue in year one.</li>
+            <li>Built the brand <strong>directly out of the FTX collapse</strong> — Dummett left Alameda before FTX implosion, used the crypto vacuum to launch.</li>
+            <li>Doesn't operate in Australia due to regulation — fully offshore, crypto-native sportsbook + casino.</li>
+          </ul>
+          <div class="pierre-take">Perhaps the most hyped crypto casino in the world right now. Doug is the senior person they're sending.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="gamdom-leadership" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">GD</div>
+          <div class="person-id">
+            <div class="person-name">Keith Farrugia &amp; Milena Koselka</div>
+            <div class="person-meta"><span class="role">CFO &amp; COO/CCO</span> · Gamdom · Malta</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag crypto">Crypto casino</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li><strong>Gamdom</strong> — Curacao-licensed crypto casino since 2016, originally CS:GO skin-betting origin story, now top-tier crypto casino + sportsbook.</li>
+            <li>Lean ops (~few dozen staff) but <strong>very high revenue-per-head</strong>. Frequently top-3 in crypto-casino traffic rankings.</li>
+            <li><strong>Keith Farrugia (CFO)</strong> = financial brain. <strong>Milena Koselka (COO/CCO)</strong> = ops + commercial. Two-person sit-down covers everything from unit economics to platform decisions.</li>
+            <li>Strong reference point if Joey wants to understand the <strong>cost structure of a crypto-native US-blocked brand</strong>.</li>
+          </ul>
+          <div class="pierre-take">One of the most prominent crypto casinos in the world. Two people, one sit-down — money and ops together.</div>
+        </div>
+      </div>
+
+      <div class="person" data-id="adam-rosenberg" data-type="meet">
+        <div class="person-head">
+          <div class="avatar">AR</div>
+          <div class="person-id">
+            <div class="person-name">Adam Rosenberg</div>
+            <div class="person-meta"><span class="role">Sr Advisor, Gaming &amp; Leisure</span> · Blackstone · USA</div>
+          </div>
+          <div class="person-check"></div>
+        </div>
+        <div class="person-tags">
+          <span class="tag investor">Investor</span>
+          <span class="tag summit">Hosting dinner Thu 28</span>
+        </div>
+        <div class="person-body">
+          <ul class="person-bullets">
+            <li>17 years at <strong>Goldman Sachs Investment Banking</strong>, where he built and led the global Gaming Group.</li>
+            <li>7 years as <strong>Partner &amp; Global Head of Gaming &amp; Leisure at Fortress Investment Group</strong> — public + private gaming capital across the major US deals of the last decade.</li>
+            <li>Senior Advisor to Blackstone on Gaming &amp; Leisure since <strong>April 2021</strong> — covers existing portfolio + new investments.</li>
+            <li><strong>Hosting his own dinner on Thursday 28 May</strong> — always tightly curated. Pierre can get Joey on the list.</li>
+          </ul>
+          <div class="pierre-take">The most senior pure-play gaming investor at the event. Always well curated.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OTHER STRONG PICKS -->
+<section id="other-picks">
+  <div class="container">
+    <h2><span class="num">03</span>Other strong picks</h2>
+    <p class="section-intro">Curated supporting cast across your three priority buckets — plus the senior US-active affiliates you asked about. Tick anyone you want to add. Note: Stake is sending four people too (no C-levels, affiliate &amp; marketing team) — say the word if you want to meet anyone from that group.</p>
+
+    <div class="compact-section">
+
+      <div class="compact-group">
+        <div class="compact-title">Prediction markets &amp; convergent sportsbook</div>
+        <div class="compact-grid">
+          <div class="compact-person" data-id="henrich-tauber">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Henrich Tauber</div><div class="cp-role">Head of BD · Limitless (on-chain pred mkt, $1B+ monthly vol)</div></div>
+          </div>
+          <div class="compact-person" data-id="mark-blanford">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Mark Blanford</div><div class="cp-role">Founder · Sportingbet plc</div></div>
+          </div>
+          <div class="compact-person" data-id="kresimir-spajic">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Kresimir Spajic</div><div class="cp-role">CEO · Allwyn Digital (lottery → digital)</div></div>
+          </div>
+          <div class="compact-person" data-id="brett-calapp">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Brett Calapp</div><div class="cp-role">Ex-COO NAI · Bally's Corporation</div></div>
+          </div>
+          <div class="compact-person" data-id="dainis-niedra">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Dainis Niedra</div><div class="cp-role">COO · Entain (BetMGM JV, Ladbrokes)</div></div>
+          </div>
+          <div class="compact-person" data-id="harry-cott">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Harry Cott</div><div class="cp-role">Co-Founder &amp; CEO · beBettor (player-wealth analytics)</div></div>
+          </div>
+          <div class="compact-person" data-id="christian-feiner">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Christian Feiner</div><div class="cp-role">COO · Tipico (DE's largest sportsbook)</div></div>
+          </div>
+          <div class="compact-person" data-id="billy-cook">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Billy Cook</div><div class="cp-role">Head of Sportsbook · Evoke PLC (888/William Hill)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compact-group">
+        <div class="compact-title">Crypto casino · adjacent</div>
+        <div class="compact-grid">
+          <div class="compact-person" data-id="lara-falzon">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Lara Falzon</div><div class="cp-role">CEO B2B · Yolo Group (Bitcasino, Sportsbet.io)</div></div>
+          </div>
+          <div class="compact-person" data-id="nicolai-chamizo">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Nicolai Chamizo</div><div class="cp-role">Chairman · Rhino Entertainment (Yolo portfolio)</div></div>
+          </div>
+          <div class="compact-person" data-id="noah-fulk">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Noah Fulk</div><div class="cp-role">CEO · Ewagers (US skill-wagering, 40 states)</div></div>
+          </div>
+          <div class="compact-person" data-id="terese-thagaard">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Terese Thagaard</div><div class="cp-role">CEO · Blixx Gaming (ex-Funnz, Kindred)</div></div>
+          </div>
+          <div class="compact-person" data-id="valentin-turbatu">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Valentin Turbatu</div><div class="cp-role">CPO · Legendz.io (crypto+sweeps hybrid)</div></div>
+          </div>
+          <div class="compact-person" data-id="ronen-kannor">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Ronen Kannor</div><div class="cp-role">Founder · LuckyDraw Group</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compact-group">
+        <div class="compact-title">Investors</div>
+        <div class="compact-grid">
+          <div class="compact-person" data-id="julian-buhagiar">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Julian Buhagiar</div><div class="cp-role">General Partner · Yolo Investments</div></div>
+          </div>
+          <div class="compact-person" data-id="ben-clemes">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Ben Clemes</div><div class="cp-role">Investment Partner · Aurora Advisory (ex-High Roller Tech CEO)</div></div>
+          </div>
+          <div class="compact-person" data-id="yaroslav-boosta">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Yaroslav Svyrydiuk</div><div class="cp-role">Managing Partner · Boosta / Burner</div></div>
+          </div>
+          <div class="compact-person" data-id="shaun-choudhary">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Shaun Choudhary</div><div class="cp-role">Partner · LongOn Capital (UK)</div></div>
+          </div>
+          <div class="compact-person" data-id="thomas-kalita">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Thomas Kalita</div><div class="cp-role">CEO · Angler Gaming PLC (listed iGaming holding)</div></div>
+          </div>
+          <div class="compact-person" data-id="karol-sobieraj">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Karol Sobieraj</div><div class="cp-role">CEO · Digital Colliers (Poland)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compact-group">
+        <div class="compact-title">Affiliate &amp; growth — US-active focus</div>
+        <div class="compact-grid">
+          <div class="compact-person" data-id="sam-segal">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Sam Segal</div><div class="cp-role">Co-Founder &amp; CEO · MediaTroopers (US-licensed in 12 states)</div></div>
+          </div>
+          <div class="compact-person" data-id="adar-ziv">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Adar Ziv ⚡</div><div class="cp-role">Founder · fam (crypto iGaming growth network — not at Valletta, off-event intro)</div></div>
+          </div>
+          <div class="compact-person" data-id="liam-obrien">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Liam O'Brien</div><div class="cp-role">Chief Growth Officer · Aphex Media (fam network partner — your route to Adar)</div></div>
+          </div>
+          <div class="compact-person" data-id="marco-bianchi">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Marco Bianchi</div><div class="cp-role">COO · Brian Christopher Slots (top US YouTube affiliate)</div></div>
+          </div>
+          <div class="compact-person" data-id="johan-svensson">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Johan Svensson</div><div class="cp-role">CEO &amp; Co-Founder · Raketech (T1 listed affiliate, US-expanding)</div></div>
+          </div>
+          <div class="compact-person" data-id="edward-midolo">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Edward Midolo</div><div class="cp-role">CTO · Catena Media (T1 US-licensed affiliate)</div></div>
+          </div>
+          <div class="compact-person" data-id="clemence-dujardin">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Clemence Dujardin</div><div class="cp-role">Group CEO · MyAffiliates (affiliate-tracking SaaS, 200+ operators)</div></div>
+          </div>
+          <div class="compact-person" data-id="mark-flores-martin">
+            <div class="person-check"></div>
+            <div class="compact-info"><div class="cp-name">Mark Flores Martin</div><div class="cp-role">CEO · XGENIA (US-active affiliate)</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="container">
+    <h2><span class="num">04</span>Evening events &amp; side dinners</h2>
+    <p class="section-intro">Tick the ones you want and I'll handle the invites. The two dinners on Wed + Thu are the headline rooms of the week.</p>
+
+    <div class="event-card confirmed" data-id="ev-yolo-dinner" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">27</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">Wed eve</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">YOLO Investments Partner Dinner</div>
+        <div class="event-detail">~50 of the most powerful operators, suppliers and investors in iGaming. Annual host: Tim Heath. Top-of-the-week room.</div>
+        <div class="event-host">Pierre will get you invited</div>
+      </div>
+      <div class="event-status confirmed">Can confirm</div>
+    </div>
+
+    <div class="event-card confirmed" data-id="ev-rosenberg-dinner" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">28</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">Thu eve</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">Adam Rosenberg dinner</div>
+        <div class="event-detail">Hosted by Adam Rosenberg, Sr Advisor Gaming &amp; Leisure at Blackstone. Always tightly curated — public + private gaming capital plus a few operators.</div>
+        <div class="event-host">Pierre will get you invited</div>
+      </div>
+      <div class="event-status confirmed">Can confirm</div>
+    </div>
+
+    <div class="event-card confirmed" data-id="ev-vip-networking" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">26</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">Tue / Wed / Thu</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">VIP networking evenings ×3</div>
+        <div class="event-detail">300-400 curated guests each. Tuesday, Wednesday and Thursday nights. Pierre can add you to one or all.</div>
+        <div class="event-host">Pierre will get you invited</div>
+      </div>
+      <div class="event-status confirmed">Can confirm</div>
+    </div>
+
+    <div class="event-card party" data-id="ev-pierre-house" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">29</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">Fri day</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">Partners day at Pierre's house</div>
+        <div class="event-detail">~50 NEXT partners home for a relaxed day. Casual, off-record format.</div>
+        <div class="event-host">Pierre's personal invite</div>
+      </div>
+      <div class="event-status party">Personal invite</div>
+    </div>
+
+    <div class="event-card party" data-id="ev-dar-bjorn" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">29</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">Fri eve</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">Dar Bjorn Charity Gala</div>
+        <div class="event-detail">1,000 guests. €500k industry fundraising target. Massive charity night, also the unofficial industry reunion of the year.</div>
+        <div class="event-host">Open + Pierre can confirm a seat at the NEXT table</div>
+      </div>
+      <div class="event-status party">Can confirm</div>
+    </div>
+
+    <div class="event-card party" data-id="ev-showers" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">30</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">Saturday</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">Showers 2026 — closing party</div>
+        <div class="event-detail">NEXT's official closing party. Think Vegas pool party for 3,000 people, European twist. The week's culmination. <a href="https://www.youtube.com/watch?v=I3SvI2ZnYHU" target="_blank" rel="noopener">2026 aftermovie ↗</a></div>
+        <div class="event-host">Pierre's personal invite</div>
+      </div>
+      <div class="event-status party">Personal invite</div>
+    </div>
+
+    <div class="event-card investigate" data-id="ev-fam-meetup" data-type="event">
+      <div class="event-when">
+        <div class="ev-day">TBC</div>
+        <div class="ev-mo">May</div>
+        <div class="ev-of">if running</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">fam network informal meet-up</div>
+        <div class="event-detail">Adar Ziv's crypto-iGaming growth network occasionally runs an informal meet around the event. Pierre / Liam O'Brien (Aphex Media) to verify.</div>
+        <div class="event-host">Pierre will check</div>
+      </div>
+      <div class="event-status investigate">Investigating</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="response">
+  <div class="container">
+    <div class="final-action">
+      <h3>How to come back to me</h3>
+      <p>Tick the names + events you want, hit <strong>Copy my picks</strong> below, and paste the list back into our WhatsApp. I'll book every introduction and invite from there. Anything missing or off the mark? Just type it on top of the paste and I'll adjust.</p>
+    </div>
+    <div class="footnote">
+      <em>This brief was built from the Valletta delegate list of ~5,100 people, filtered through your three stated priorities (crypto casino, prediction markets, investors) plus Pierre's hand-picked must-meets. Excel version with the full 100-name curated list is in our DM if you want to scan deeper.</em>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY CTA BAR -->
+<div class="cta-bar" id="ctaBar">
+  <div class="cta-count" id="ctaCount">0</div>
+  <div class="cta-text">
+    <strong id="ctaTextStrong">Nothing ticked yet</strong>
+    <span id="ctaTextSpan">Click a name or event to add it. Click again to remove.</span>
+  </div>
+  <button class="cta-btn" id="copyBtn" type="button">Copy my picks</button>
+</div>
+
+<div class="toast" id="toast">✓ Copied — paste this into your WhatsApp with Pierre.</div>
+
+<script>
+(function() {
+  // Catalog of selectable items (id, type, label)
+  const items = {
+    "tim-heath":           { type: "meet", label: "Tim Heath — Founder, Yolo Investments" },
+    "robin-reed":          { type: "meet", label: "Robin Reed — Investor / Entrepreneur, Aurora Advisory" },
+    "pontus-lindwall":     { type: "meet", label: "Pontus Lindwall — President & CEO, Betsson Group" },
+    "seth-young":          { type: "meet", label: "Seth Young — CEO, High Roller Technologies (NYSE: ROLR)" },
+    "kenny-fong":          { type: "meet", label: "Kenny Fong — CCO, Modo Casino (ex-Chumba)" },
+    "doug-oliver":         { type: "meet", label: "Doug Oliver — Executive, Shuffle.com" },
+    "gamdom-leadership":   { type: "meet", label: "Keith Farrugia (CFO) + Milena Koselka (COO/CCO) — Gamdom" },
+    "adam-rosenberg":      { type: "meet", label: "Adam Rosenberg — Sr Advisor Gaming & Leisure, Blackstone" },
+    // Other strong picks — prediction
+    "henrich-tauber":      { type: "meet", label: "Henrich Tauber — Head of BD, Limitless (on-chain prediction mkt)" },
+    "mark-blanford":       { type: "meet", label: "Mark Blanford — Founder, Sportingbet plc" },
+    "kresimir-spajic":     { type: "meet", label: "Kresimir Spajic — CEO, Allwyn Digital" },
+    "brett-calapp":        { type: "meet", label: "Brett Calapp — Ex-COO NAI, Bally's Corporation" },
+    "dainis-niedra":       { type: "meet", label: "Dainis Niedra — COO, Entain" },
+    "harry-cott":          { type: "meet", label: "Harry Cott — Co-Founder & CEO, beBettor" },
+    "christian-feiner":    { type: "meet", label: "Christian Feiner — COO, Tipico" },
+    "billy-cook":          { type: "meet", label: "Billy Cook — Head of Sportsbook, Evoke PLC" },
+    // Other strong picks — crypto adjacent
+    "lara-falzon":         { type: "meet", label: "Lara Falzon — CEO B2B, Yolo Group" },
+    "nicolai-chamizo":     { type: "meet", label: "Nicolai Chamizo — Chairman, Rhino Entertainment" },
+    "noah-fulk":           { type: "meet", label: "Noah Fulk — CEO, Ewagers (US skill-wagering)" },
+    "terese-thagaard":     { type: "meet", label: "Terese Thagaard — CEO, Blixx Gaming" },
+    "valentin-turbatu":    { type: "meet", label: "Valentin Turbatu — CPO, Legendz.io" },
+    "ronen-kannor":        { type: "meet", label: "Ronen Kannor — Founder, LuckyDraw Group" },
+    // Investors
+    "julian-buhagiar":     { type: "meet", label: "Julian Buhagiar — General Partner, Yolo Investments" },
+    "ben-clemes":          { type: "meet", label: "Ben Clemes — Investment Partner, Aurora Advisory" },
+    "yaroslav-boosta":     { type: "meet", label: "Yaroslav Svyrydiuk — Managing Partner, Boosta / Burner" },
+    "shaun-choudhary":     { type: "meet", label: "Shaun Choudhary — Partner, LongOn Capital" },
+    "thomas-kalita":       { type: "meet", label: "Thomas Kalita — CEO, Angler Gaming PLC" },
+    "karol-sobieraj":      { type: "meet", label: "Karol Sobieraj — CEO, Digital Colliers" },
+    // Affiliate & growth
+    "sam-segal":           { type: "meet", label: "Sam Segal — Co-Founder & CEO, MediaTroopers (US-licensed 12 states)" },
+    "adar-ziv":            { type: "meet", label: "Adar Ziv — Founder, fam (off-event intro)" },
+    "liam-obrien":         { type: "meet", label: "Liam O'Brien — CGO, Aphex Media (route to Adar / fam)" },
+    "marco-bianchi":       { type: "meet", label: "Marco Bianchi — COO, Brian Christopher Slots" },
+    "johan-svensson":      { type: "meet", label: "Johan Svensson — CEO & Co-Founder, Raketech" },
+    "edward-midolo":       { type: "meet", label: "Edward Midolo — CTO, Catena Media" },
+    "clemence-dujardin":   { type: "meet", label: "Clemence Dujardin — Group CEO, MyAffiliates" },
+    "mark-flores-martin":  { type: "meet", label: "Mark Flores Martin — CEO, XGENIA" },
+    // Events
+    "ev-yolo-dinner":      { type: "event", label: "YOLO Investments Partner Dinner (Wed 27 May eve)" },
+    "ev-rosenberg-dinner": { type: "event", label: "Adam Rosenberg dinner (Thu 28 May eve)" },
+    "ev-vip-networking":   { type: "event", label: "VIP networking evenings — Tue/Wed/Thu" },
+    "ev-pierre-house":     { type: "event", label: "Partners day at Pierre's house (Fri 29 May)" },
+    "ev-dar-bjorn":        { type: "event", label: "Dar Bjorn Charity Gala (Fri 29 May eve)" },
+    "ev-showers":          { type: "event", label: "Showers 2026 closing party (Sat 30 May)" },
+    "ev-fam-meetup":       { type: "event", label: "fam network informal meet-up (TBC)" },
+  };
+
+  const selected = new Set();
+
+  function bindClick(el) {
+    const id = el.dataset.id;
+    if (!id) return;
+    el.addEventListener('click', function(e) {
+      // Don't toggle when clicking a link inside the card
+      if (e.target.tagName === 'A') return;
+      if (selected.has(id)) {
+        selected.delete(id);
+        el.classList.remove('selected');
+      } else {
+        selected.add(id);
+        el.classList.add('selected');
+      }
+      updateCta();
+    });
+  }
+
+  document.querySelectorAll('.person').forEach(bindClick);
+  document.querySelectorAll('.compact-person').forEach(bindClick);
+  document.querySelectorAll('.event-card').forEach(bindClick);
+
+  const ctaCount = document.getElementById('ctaCount');
+  const ctaStrong = document.getElementById('ctaTextStrong');
+  const ctaSpan = document.getElementById('ctaTextSpan');
+  const copyBtn = document.getElementById('copyBtn');
+  const toast = document.getElementById('toast');
+
+  function updateCta() {
+    const n = selected.size;
+    ctaCount.textContent = n;
+    if (n === 0) {
+      ctaStrong.textContent = "Nothing ticked yet";
+      ctaSpan.textContent = "Click a name or event to add it. Click again to remove.";
+    } else {
+      const people = [...selected].filter(id => items[id] && items[id].type === 'meet').length;
+      const events = n - people;
+      const parts = [];
+      if (people) parts.push(people + (people === 1 ? " person" : " people"));
+      if (events) parts.push(events + (events === 1 ? " event" : " events"));
+      ctaStrong.textContent = "Ready: " + parts.join(" + ");
+      ctaSpan.textContent = "Hit Copy my picks → paste into WhatsApp with Pierre.";
+    }
+  }
+
+  copyBtn.addEventListener('click', function() {
+    if (selected.size === 0) {
+      copyBtn.textContent = "Tick at least one item first";
+      setTimeout(() => { copyBtn.textContent = "Copy my picks"; }, 1800);
+      return;
+    }
+    const people = [], events = [];
+    selected.forEach(id => {
+      const it = items[id];
+      if (!it) return;
+      if (it.type === 'meet') people.push(it.label);
+      else events.push(it.label);
+    });
+
+    let text = "Joey's Valletta picks — please book these:\n\n";
+    if (people.length) {
+      text += "PEOPLE TO MEET:\n";
+      people.forEach(p => text += "• " + p + "\n");
+      text += "\n";
+    }
+    if (events.length) {
+      text += "EVENTS:\n";
+      events.forEach(e => text += "• " + e + "\n");
+      text += "\n";
+    }
+    text += "Sent via Pierre's Valletta brief.";
+
+    // Modern clipboard API with fallback
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showCopied());
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); }
+      catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  function showCopied() {
+    copyBtn.classList.add('copied');
+    copyBtn.textContent = "✓ Copied";
+    toast.classList.add('show');
+    setTimeout(() => {
+      copyBtn.classList.remove('copied');
+      copyBtn.textContent = "Copy my picks";
+      toast.classList.remove('show');
+    }, 2600);
+  }
+
+  updateCta();
+})();
+</script>
+
+</body>
+</html>
